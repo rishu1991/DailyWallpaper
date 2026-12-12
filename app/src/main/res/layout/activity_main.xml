@@ -1,89 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true">
-  <LinearLayout
-      android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="16dp">
+    android:orientation="vertical"
+    android:paddingLeft="12dp" android:paddingRight="12dp"
+    android:paddingTop="10dp" android:paddingBottom="8dp">
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Daily Wallpaper Changer" android:textSize="20sp"
-        android:textStyle="bold" android:gravity="center" android:paddingBottom="12dp"/>
-
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Select service" android:textStyle="bold"/>
-    <Spinner android:id="@+id/spService"
-        android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical"
-        android:layout_marginTop="8dp">
-      <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-          android:layout_weight="1" android:text="Change time" android:textStyle="bold"/>
-      <Button android:id="@+id/btnTime"
-          android:layout_width="wrap_content" android:layout_height="wrap_content"
-          android:textAllCaps="false" android:text="05:55"/>
-    </LinearLayout>
-
-    <Switch android:id="@+id/swDaily"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Run daily in background"/>
-    <CheckBox android:id="@+id/cbWifi"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Download on Wi-Fi only"/>
-
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Image fit" android:textStyle="bold" android:layout_marginTop="4dp"/>
-    <Spinner android:id="@+id/spFit"
-        android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textSize="12sp" android:paddingTop="6dp"
-        android:text="Service, time, fit and Wi-Fi are saved only when you press Apply schedule."/>
-
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Preview" android:textStyle="bold" android:layout_marginTop="10dp"/>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="340dp"
-        android:background="#EEEEEE">
-      <ImageView android:id="@+id/ivPreview"
-          android:layout_width="match_parent" android:layout_height="match_parent"
-          android:scaleType="fitCenter"/>
-      <ProgressBar android:id="@+id/progress"
-          android:layout_width="wrap_content" android:layout_height="wrap_content"
-          android:layout_gravity="center" android:visibility="gone"/>
-    </FrameLayout>
-
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical">
-      <Button android:id="@+id/btnPrev"
-          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="◀"/>
-      <TextView android:id="@+id/tvTitle"
-          android:layout_width="0dp" android:layout_height="wrap_content"
-          android:layout_weight="1" android:gravity="center"
-          android:textStyle="bold" android:text="Loading…"/>
-      <Button android:id="@+id/btnNext"
-          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▶"/>
-    </LinearLayout>
-
-    <TextView android:id="@+id/tvApplied"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textSize="13sp" android:paddingTop="6dp"/>
-    <TextView android:id="@+id/tvStatus"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textSize="13sp" android:paddingTop="2dp"/>
-
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="8dp">
-      <Button android:id="@+id/btnSchedule"
-          android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-          android:textAllCaps="false" android:text="Apply schedule &amp; image"/>
-      <Button android:id="@+id/btnApply"
-          android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-          android:textAllCaps="false" android:text="Apply image only"/>
-    </LinearLayout>
-
-    <Button android:id="@+id/btnExit"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:text="Exit"/>
+  <!-- title + About -->
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:text="Daily Wallpaper Changer"
+        android:textSize="18sp" android:textStyle="bold"/>
+    <Button android:id="@+id/btnAbout"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:minHeight="36dp"
+        android:textAllCaps="false" android:textSize="13sp" android:text="About"/>
   </LinearLayout>
-</ScrollView>
+
+  <!-- service + time -->
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <Spinner android:id="@+id/spService"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+    <Button android:id="@+id/btnTime"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:minHeight="44dp"
+        android:textAllCaps="false" android:text="Time 05:55"/>
+  </LinearLayout>
+
+  <!-- image fit -->
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:paddingRight="8dp" android:text="Image fit" android:textStyle="bold"/>
+    <Spinner android:id="@+id/spFit"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+  </LinearLayout>
+
+  <Switch android:id="@+id/swDaily"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:minHeight="40dp" android:text="Run daily in background"/>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal">
+    <CheckBox android:id="@+id/cbWifi"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:textSize="14sp" android:text="Wi-Fi only"/>
+    <CheckBox android:id="@+id/cbFallback"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:textSize="14sp" android:text="Use fallback"/>
+  </LinearLayout>
+
+  <Switch android:id="@+id/swLog"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:minHeight="36dp" android:textSize="13sp"
+      android:text="Write log file (Documents/DailyWallpaper)"/>
+
+  <!-- preview takes all remaining height -->
+  <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:minHeight="120dp"
+      android:layout_marginTop="6dp" android:background="@color/preview_bg">
+    <ImageView android:id="@+id/ivPreview"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitCenter"/>
+    <TextView android:id="@+id/tvMsg"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:gravity="center"
+        android:padding="16dp" android:textSize="16sp" android:visibility="gone"/>
+    <ProgressBar android:id="@+id/progress"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:visibility="gone"/>
+  </FrameLayout>
+
+  <!-- arrows + title bar -->
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <Button android:id="@+id/btnPrev"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="56dp" android:minHeight="44dp" android:text="◀"/>
+    <TextView android:id="@+id/tvTitle"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:gravity="center" android:textStyle="bold" android:text="Loading…"/>
+    <Button android:id="@+id/btnNext"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="56dp" android:minHeight="44dp" android:text="▶"/>
+  </LinearLayout>
+
+  <TextView android:id="@+id/tvApplied"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:textSize="12sp" android:textColor="@color/muted"/>
+  <TextView android:id="@+id/tvStatus"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:textSize="12sp" android:textColor="@color/muted" android:maxLines="3"/>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:layout_marginTop="4dp">
+    <Button android:id="@+id/btnSchedule"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3"
+        android:minHeight="48dp" android:textAllCaps="false" android:textSize="12sp"
+        android:text="Apply schedule &amp; image"/>
+    <Button android:id="@+id/btnApply"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:minHeight="48dp" android:textAllCaps="false" android:textSize="12sp"
+        android:text="Apply image only"/>
+    <Button android:id="@+id/btnExit"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="0.7"
+        android:minHeight="48dp" android:textAllCaps="false" android:textSize="12sp"
+        android:text="Exit"/>
+  </LinearLayout>
+</LinearLayout>
